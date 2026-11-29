@@ -35,7 +35,7 @@ export default function BuildStatus({
         />
       ) : null}
 
-      <div className="relative flex flex-wrap items-center gap-x-4 gap-y-1.5 px-5 py-2.5 sm:px-6">
+      <div className="relative flex flex-col gap-1.5 px-5 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-1.5 sm:px-6 sm:py-2.5">
         <span className="flex items-center gap-2">
           <span
             aria-hidden="true"
@@ -57,14 +57,13 @@ export default function BuildStatus({
           className="hidden h-3 w-px bg-border-hairline sm:block"
         />
 
-        <span className="font-mono text-xs text-ink-secondary">
-          <span className="text-ink-secondary/70">Now building · </span>
-          {stage}
-        </span>
-
-        <span className="ml-auto hidden font-mono text-xs text-ink-secondary/70 md:block">
-          Figures below are drafts
-        </span>
+        <div className="min-w-0 font-mono text-xs leading-relaxed text-ink-secondary">
+          <span className="block text-ink-secondary/70 sm:inline">
+            Now building
+            <span className="hidden sm:inline"> · </span>
+          </span>
+          <span className="block sm:inline">{stage}</span>
+        </div>
       </div>
     </div>
   );

@@ -3,6 +3,7 @@ import MarginRail from "./MarginRail";
 import CleaningTable from "./CleaningTable";
 import Reveal from "./Reveal";
 import WordReveal from "./WordReveal";
+import MetaList from "./ui/MetaList";
 import { about, telemetry } from "@/lib/data";
 
 export default function AbstractHero() {
@@ -39,15 +40,8 @@ export default function AbstractHero() {
               ))}
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-hairline pt-4 font-mono text-xs">
-              {telemetry.map((item, i) => (
-                <span key={item} className="flex items-center gap-3">
-                  {i > 0 ? (
-                    <span className="text-border-hairline">·</span>
-                  ) : null}
-                  <span className="text-accent-primary">{item}</span>
-                </span>
-              ))}
+            <div className="mt-7 border-t border-hairline pt-4">
+              <MetaList items={telemetry} className="text-accent-primary" />
             </div>
           </Reveal>
 

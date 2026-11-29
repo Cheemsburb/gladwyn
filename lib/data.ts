@@ -39,6 +39,17 @@ export const navLinks = [
   { label: "CV", href: profile.cv, external: true },
 ];
 
+export const sectionLinks = [
+  { label: "About", href: "#abstract" },
+  { label: "Projects", href: "#monographs" },
+  { label: "Education", href: "#credentials" },
+];
+
+export const socialLinks = [
+  { label: "GitHub", href: profile.github },
+  { label: "LinkedIn", href: profile.linkedin },
+];
+
 export const about = {
   kicker: "About Me",
   headline: "I make messy data make sense.",
@@ -78,7 +89,7 @@ export const pipelineStages: PipelineStage[] = [
   {
     label: "Raw Sources",
     detail:
-      "iNaturalist and GBIF records land in Bronze first. This layer is loaded. [ADD RECORD COUNT / LATENCY]",
+      "iNaturalist and GBIF records land in Bronze first. This layer is loaded.",
   },
   {
     label: "Silver Cleaning",

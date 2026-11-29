@@ -7,19 +7,21 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { ProjectImage } from "@/lib/types";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-const PLATE_MS = 0.34;
+const PLATE_MS = 0.24;
 const QUICK_MS = 0.2;
+const DRAG_THRESHOLD = 56;
+const DRAG_VELOCITY = 420;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
 const slide = {
   enter: (direction: number) => ({
-    x: direction > 0 ? "14%" : "-14%",
+    x: direction > 0 ? "12%" : "-12%",
     opacity: 0,
   }),
   center: { x: "0%", opacity: 1 },
   exit: (direction: number) => ({
-    x: direction > 0 ? "-9%" : "9%",
+    x: direction > 0 ? "-8%" : "8%",
     opacity: 0,
   }),
 };
@@ -86,8 +88,15 @@ export default function ProjectGallery({
     if (!rail) return;
     const thumb = rail.querySelector<HTMLElement>(`[data-plate="${active}"]`);
     if (!thumb) return;
+    const start = thumb.offsetLeft;
+    const end = start + thumb.offsetWidth;
+    const visibleStart = rail.scrollLeft;
+    const visibleEnd = visibleStart + rail.clientWidth;
+    if (start >= visibleStart && end <= visibleEnd) return;
     const target =
-      thumb.offsetLeft - rail.clientWidth / 2 + thumb.clientWidth / 2;
+      start < visibleStart
+        ? start
+        : end - rail.clientWidth;
     rail.scrollTo({
       left: Math.max(0, target),
       behavior: reduce ? "auto" : "smooth",
@@ -104,12 +113,16 @@ export default function ProjectGallery({
     }
   };
 
-  const onDragEnd = (_: unknown, info: { offset: { x: number } }) => {
-    if (info.offset.x < -64) {
-      step(1);
-    } else if (info.offset.x > 64) {
-      step(-1);
-    }
+  const onDragEnd = (
+    _: unknown,
+    info: { offset: { x: number }; velocity: { x: number } },
+  ) => {
+    const { x } = info.offset;
+    const vx = info.velocity.x;
+    const flicksNext = vx < -DRAG_VELOCITY || x < -DRAG_THRESHOLD;
+    const flicksPrev = vx > DRAG_VELOCITY || x > DRAG_THRESHOLD;
+    if (flicksNext) step(1);
+    else if (flicksPrev) step(-1);
   };
 
   if (images.length === 0) return null;
@@ -117,29 +130,31 @@ export default function ProjectGallery({
   return (
     <>
       <div className="border-b border-hairline">
-        <div className="flex items-center justify-between gap-3 px-4 pb-2 pt-2.5">
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-ink-secondary">
+        <div className="flex items-center justify-between gap-2 px-3 pb-2 pt-2.5 sm:gap-3 sm:px-4">
+          <span className="font-mono text-xs uppercase tracking-[0.12em] text-ink-secondary sm:tracking-[0.2em]">
             {multiple ? `Plates 01–${pad(images.length)}` : "Plate"}
           </span>
           <div className="flex items-center gap-3">
-            <span className="font-mono text-xs tabular-nums text-ink-secondary">
-              {pad(active + 1)} / {pad(images.length)}
+            <span className="relative flex h-4 w-14 items-center justify-end overflow-hidden font-mono text-xs tabular-nums text-ink-secondary">
+              <AnimatePresence mode="popLayout" custom={dir} initial={false}>
+                <motion.span
+                  key={active}
+                  custom={dir}
+                  variants={{
+                    enter: (d: number) => ({ y: d > 0 ? "100%" : "-100%", opacity: 0 }),
+                    center: { y: "0%", opacity: 1 },
+                    exit: (d: number) => ({ y: d > 0 ? "-100%" : "100%", opacity: 0 }),
+                  }}
+                  initial={reduce ? false : "enter"}
+                  animate="center"
+                  exit={reduce ? undefined : "exit"}
+                  transition={{ duration: reduce ? 0 : QUICK_MS, ease: EASE }}
+                  className="whitespace-nowrap"
+                >
+                  {pad(active + 1)} / {pad(images.length)}
+                </motion.span>
+              </AnimatePresence>
             </span>
-            {multiple ? (
-              <div className="flex border border-hairline">
-                <RailArrow
-                  label="Previous plate"
-                  glyph="‹"
-                  onClick={() => step(-1)}
-                />
-                <span aria-hidden="true" className="w-px bg-border-hairline" />
-                <RailArrow
-                  label="Next plate"
-                  glyph="›"
-                  onClick={() => step(1)}
-                />
-              </div>
-            ) : null}
           </div>
         </div>
 
@@ -156,12 +171,13 @@ export default function ProjectGallery({
         />
 
         {multiple ? (
-          <>
+          <div className="border-t border-hairline">
             <div
               ref={railRef}
-              className="flex snap-x snap-mandatory gap-px overflow-x-auto border-t border-hairline bg-border-hairline [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="relative flex snap-x overflow-x-auto bg-bg-surface [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
-              {images.map((image, i) => (
+              <div className="mx-auto flex">
+                {images.map((image, i) => (
                 <button
                   key={image.src}
                   type="button"
@@ -169,7 +185,7 @@ export default function ProjectGallery({
                   aria-pressed={i === active}
                   aria-label={`Plate ${i + 1}: ${image.caption}`}
                   onClick={() => goTo(i)}
-                  className="group/thumb relative h-14 w-14 shrink-0 snap-center bg-bg-canvas"
+                  className="group/thumb relative h-14 w-14 shrink-0 snap-start border-r border-hairline bg-bg-canvas last:border-r-0"
                 >
                   <Image
                     src={image.src}
@@ -186,29 +202,23 @@ export default function ProjectGallery({
                     <motion.span
                       layoutId={`plate-ring-${title}`}
                       aria-hidden="true"
-                      transition={{ duration: reduce ? 0 : PLATE_MS, ease: EASE }}
+                      transition={{ duration: reduce ? 0 : QUICK_MS, ease: EASE }}
                       className="absolute inset-0 ring-1 ring-inset ring-accent-primary"
                     />
                   ) : null}
                   <span
                     aria-hidden="true"
-                    className={`absolute bottom-0.5 left-1 font-mono text-xs tabular-nums ${
+                    className={`absolute bottom-0.5 left-1 font-mono text-xs tabular-nums transition-colors duration-200 ${
                       i === active ? "text-accent-ink" : "text-ink-secondary"
                     }`}
                   >
                     {pad(i + 1)}
                   </span>
                 </button>
-              ))}
+                ))}
+              </div>
             </div>
-
-            <TickLedger
-              total={images.length}
-              active={active}
-              onSelect={goTo}
-              title={title}
-            />
-          </>
+          </div>
         ) : null}
       </div>
 
@@ -222,19 +232,19 @@ export default function ProjectGallery({
           onKeyDown={onKeyDown}
           className="flex h-full w-full flex-col bg-bg-canvas"
         >
-          <div className="flex items-center justify-between gap-4 border-b border-hairline px-5 py-3">
-            <div className="flex items-baseline gap-3">
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-accent-ink">
+          <div className="flex min-w-0 items-center justify-between gap-4 border-b border-hairline px-4 py-3 sm:px-5">
+            <div className="flex min-w-0 items-baseline gap-2 sm:gap-3">
+              <span className="min-w-0 truncate font-mono text-xs uppercase tracking-[0.12em] text-accent-ink sm:tracking-[0.2em]">
                 {title}
               </span>
               <span
                 aria-live="polite"
-                className="font-mono text-xs tabular-nums text-ink-secondary"
+                className="shrink-0 font-mono text-xs tabular-nums text-ink-secondary"
               >
                 Plate {pad(active + 1)} / {pad(images.length)}
               </span>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex shrink-0 items-center gap-3">
               <span className="hidden font-mono text-xs uppercase tracking-[0.14em] text-ink-secondary sm:block">
                 ← → · Esc
               </span>
@@ -364,11 +374,15 @@ function PlateStage({
   reduce: boolean;
   direction: number;
   canDrag: boolean;
-  onDragEnd: (event: unknown, info: { offset: { x: number } }) => void;
+  onDragEnd: (
+    event: unknown,
+    info: { offset: { x: number }; velocity: { x: number } },
+  ) => void;
   onOpen: () => void;
 }) {
   const tall = image.height / image.width > 1.2;
   const dragged = useRef(false);
+  const canSwipe = canDrag && !reduce;
 
   return (
     <div
@@ -380,7 +394,7 @@ function PlateStage({
         if (event.buttons > 0) dragged.current = true;
       }}
     >
-      <div className="relative flex h-60 w-full items-center justify-center sm:h-64">
+      <div className="relative flex h-60 w-full items-center justify-center overflow-hidden sm:h-64">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-[0.5]"
@@ -394,13 +408,16 @@ function PlateStage({
         />
 
         <motion.div
-          drag={canDrag ? "x" : false}
+          drag={canSwipe ? "x" : false}
           dragConstraints={{ left: 0, right: 0 }}
-          dragElastic={0.14}
+          dragElastic={0.18}
           dragMomentum={false}
+          onDragStart={() => {
+            dragged.current = true;
+          }}
           onDragEnd={onDragEnd}
           className={`absolute inset-0 flex items-center justify-center p-3 ${
-            canDrag ? "cursor-grab active:cursor-grabbing" : ""
+            canSwipe ? "cursor-grab active:cursor-grabbing" : ""
           }`}
         >
           <AnimatePresence mode="popLayout" custom={direction} initial={false}>
@@ -421,7 +438,7 @@ function PlateStage({
                 height={image.height}
                 sizes="(min-width: 1280px) 30vw, (min-width: 640px) 45vw, 92vw"
                 draggable={false}
-                className={`pointer-events-none h-full w-auto max-w-full select-none object-contain [filter:grayscale(0.22)_saturate(0.95)] transition-[filter,transform] duration-[var(--motion-settle)] ease-out group-hover/plate:[filter:none] ${
+                className={`pointer-events-none h-full w-full select-none object-contain [filter:grayscale(0.22)_saturate(0.95)] transition-[filter,transform] duration-[var(--motion-settle)] ease-out group-hover/plate:[filter:none] ${
                   tall
                     ? "drop-shadow-[var(--altitude-plate)]"
                     : ""
@@ -451,12 +468,12 @@ function PlateStage({
 
         <motion.span
           key={`${image.src}-caption`}
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: reduce ? 0 : 0.3, ease: EASE, delay: 0.06 }}
-          className="pointer-events-none absolute inset-x-3 bottom-3 flex items-end justify-between gap-3 font-mono text-xs text-ink-secondary"
+          initial={{ opacity: 0, x: reduce ? 0 : direction > 0 ? 6 : -6 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: reduce ? 0 : QUICK_MS, ease: EASE, delay: reduce ? 0 : 0.05 }}
+          className="pointer-events-none absolute inset-x-2 bottom-2 flex items-end justify-between gap-2 font-mono text-xs text-ink-secondary sm:inset-x-3 sm:bottom-3 sm:gap-3"
         >
-          <span className="max-w-[75%] truncate bg-bg-canvas/95 px-1.5 py-0.5">
+          <span className="line-clamp-2 max-w-[75%] bg-bg-canvas/95 px-1.5 py-0.5 leading-snug">
             {image.caption}
           </span>
           <span className="shrink-0 bg-bg-canvas/95 px-1.5 py-0.5 tabular-nums">
@@ -477,76 +494,12 @@ function PlateStage({
   );
 }
 
-function TickLedger({
-  total,
-  active,
-  onSelect,
-  title,
-}: {
-  total: number;
-  active: number;
-  onSelect: (index: number) => void;
-  title: string;
-}) {
-  return (
-    <div className="flex items-end gap-1 border-t border-hairline px-4 py-2">
-      <span className="mr-2 font-mono text-xs uppercase tracking-[0.16em] text-ink-secondary">
-        Folio
-      </span>
-      <div className="flex items-end gap-1">
-        {Array.from({ length: total }, (_, i) => (
-          <button
-            key={i}
-            type="button"
-            onClick={() => onSelect(i)}
-            aria-label={`Go to plate ${i + 1} of ${total} for ${title}`}
-            aria-current={i === active ? "true" : undefined}
-            className="group/tick flex h-4 items-end px-0.5"
-          >
-            <span
-              className={`block w-px transition-all duration-300 ${
-                i === active
-                  ? "h-4 bg-accent-primary"
-                  : "h-2 bg-border-hairline group-hover/tick:h-3 group-hover/tick:bg-ink-secondary/50"
-              }`}
-            />
-          </button>
-        ))}
-      </div>
-      <span className="ml-auto font-mono text-xs text-ink-secondary">
-        drag or tap
-      </span>
-    </div>
-  );
-}
-
 function Corner({ className }: { className: string }) {
   return (
     <span
       aria-hidden="true"
       className={`pointer-events-none absolute h-2.5 w-2.5 border-ink-secondary/35 ${className}`}
     />
-  );
-}
-
-function RailArrow({
-  label,
-  glyph,
-  onClick,
-}: {
-  label: string;
-  glyph: string;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={label}
-      className="px-1.5 py-0.5 font-mono text-xs leading-none text-accent-primary transition-colors hover:bg-bg-surface hover:text-accent-ink"
-    >
-      {glyph}
-    </button>
   );
 }
 

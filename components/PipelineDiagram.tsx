@@ -18,7 +18,7 @@ export default function PipelineDiagram() {
       className="flex h-full flex-col"
       onMouseLeave={() => setHoverPaused(false)}
     >
-      <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-secondary">
+      <p className="font-mono text-xs uppercase leading-relaxed tracking-[0.12em] text-ink-secondary sm:tracking-[0.2em]">
         Medallion ETL — iNaturalist · GBIF
       </p>
 
