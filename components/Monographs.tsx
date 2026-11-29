@@ -68,6 +68,7 @@ export default function Monographs() {
                         key={project.title}
                         y={20}
                         delay={yearIndex * 0.02 + i * 0.03}
+                        className="min-w-0"
                       >
                         <ProjectCard project={project} />
                       </Reveal>

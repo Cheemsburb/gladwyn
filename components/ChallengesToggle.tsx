@@ -13,14 +13,14 @@ export default function ChallengesToggle({
 
   return (
     <div>
-      <div className="flex w-fit border border-hairline">
+      <div className="flex w-full border border-hairline sm:w-fit">
         {groups.map((group, i) => (
           <button
             key={group.group}
             type="button"
             aria-pressed={active === i}
             onClick={() => setActive(i)}
-            className={`px-3 py-1.5 font-mono text-xs transition-colors ${
+            className={`min-h-10 flex-1 px-3 py-2 font-mono text-xs transition-colors sm:min-h-0 sm:flex-none sm:py-1.5 ${
               active === i
                 ? "bg-accent-primary text-bg-canvas"
                 : "bg-bg-canvas text-ink-secondary hover:text-accent-primary"

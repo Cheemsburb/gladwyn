@@ -107,10 +107,10 @@ export default function CleaningTable() {
       </div>
 
       <div className="bg-bg-surface px-4">
-        <div className="grid grid-cols-[1.8fr_0.6fr_0.5fr_0.8fr] items-center gap-2 py-2.5 text-xs text-ink-secondary">
+        <div className="hidden grid-cols-[1.8fr_0.6fr_0.5fr_0.8fr] items-center gap-2 py-2.5 text-xs text-ink-secondary sm:grid">
           <span>species</span>
           <span>source</span>
-          <span>elev (m)</span>
+          <span className="whitespace-nowrap">elev&nbsp;(m)</span>
           <span />
         </div>
 
@@ -149,12 +149,12 @@ export default function CleaningTable() {
                     }
                   : undefined
               }
-              className={`grid grid-cols-[1.8fr_0.6fr_0.5fr_0.8fr] items-center gap-2 border-b border-border-hairline text-[0.78125rem] transition-all ease-out last:border-b-0 ${
+              className={`grid grid-cols-[minmax(0,1fr)_auto] gap-x-2 gap-y-1 border-b border-border-hairline text-[0.78125rem] transition-all ease-out last:border-b-0 sm:grid-cols-[1.8fr_0.6fr_0.5fr_0.8fr] sm:items-center sm:gap-y-0 ${
                 actionable ? "cursor-pointer hover:bg-accent-ink/5" : ""
               } ${
                 removed
                   ? "max-h-0 overflow-hidden border-b-0 py-0 opacity-0"
-                  : "max-h-14 overflow-hidden py-2.5 opacity-100"
+                  : "max-h-24 overflow-hidden py-2.5 opacity-100 sm:max-h-14"
               } ${isStruck && !isSettled ? "bg-accent-ink/10" : ""} ${
                 fixed ? "bg-bg-canvas" : ""
               }`}
@@ -163,7 +163,7 @@ export default function CleaningTable() {
               }}
             >
               <span
-                className={`truncate transition-colors duration-500 ${
+                className={`col-start-1 row-start-1 truncate transition-colors duration-500 ${
                   speciesStruck
                     ? "text-accent-ink line-through"
                     : fixed
@@ -173,18 +173,25 @@ export default function CleaningTable() {
               >
                 {fixed && (issue?.col ?? 0) === 0 ? issue?.fix : row[0]}
               </span>
-              <span className="text-ink-secondary">{row[1]}</span>
+
+              <div className="col-span-2 row-start-2 flex items-baseline gap-2 text-ink-secondary sm:contents">
+                <span className="sm:col-start-2 sm:row-start-1">
+                  {row[1]}
+                </span>
+                <span
+                  className={`transition-colors duration-500 sm:col-start-3 sm:row-start-1 ${
+                    elevStruck || elevRemoved
+                      ? "text-accent-ink line-through"
+                      : "text-ink-secondary"
+                  }`}
+                >
+                  {row[2]}
+                  <span className="ml-0.5 sm:hidden">m</span>
+                </span>
+              </div>
+
               <span
-                className={`transition-colors duration-500 ${
-                  elevStruck || elevRemoved
-                    ? "text-accent-ink line-through"
-                    : "text-ink-secondary"
-                }`}
-              >
-                {row[2]}
-              </span>
-              <span
-                className={`text-right text-xs transition-colors duration-500 ${
+                className={`col-start-2 row-start-1 text-right text-xs transition-colors duration-500 sm:col-start-4 sm:row-start-1 ${
                   isSettled
                     ? "text-accent-primary"
                     : actionable

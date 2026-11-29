@@ -11,6 +11,7 @@ import {
 } from "framer-motion";
 import MarginRail from "./MarginRail";
 import EmailLink from "./EmailLink";
+import MetaList from "./ui/MetaList";
 import { profile, profileHighlights } from "@/lib/data";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -51,19 +52,19 @@ export default function ProfileHero() {
           >
             <motion.p
               variants={item}
-              className="font-mono text-xs uppercase tracking-[0.22em] text-accent-ink"
+              className="font-mono text-xs uppercase leading-relaxed tracking-[0.12em] text-accent-ink sm:tracking-[0.22em]"
             >
               {profile.eyebrow}
             </motion.p>
             <motion.h1
               variants={item}
-              className="mt-4 font-serif text-5xl font-medium leading-[1.05] tracking-tight text-ink-primary sm:text-6xl xl:text-7xl"
+              className="mt-4 font-serif text-[2.6rem] font-medium leading-[1.05] tracking-tight text-ink-primary sm:text-6xl xl:text-7xl"
             >
               {profile.displayName}
             </motion.h1>
             <motion.p
               variants={item}
-              className="mt-3 font-serif text-xl text-accent-primary"
+              className="mt-3 font-serif text-lg text-accent-primary sm:text-xl"
             >
               {profile.role}
             </motion.p>
@@ -76,13 +77,12 @@ export default function ProfileHero() {
 
             <motion.div
               variants={item}
-              className="mt-6 flex flex-wrap items-center divide-x divide-border-hairline border-y border-hairline py-2.5 font-mono text-xs text-ink-secondary"
+              className="mt-6 border-y border-hairline py-2.5"
             >
-              {profileHighlights.map((highlight) => (
-                <span key={highlight} className="px-3 first:pl-0">
-                  {highlight}
-                </span>
-              ))}
+              <MetaList
+                items={profileHighlights}
+                className="text-ink-secondary"
+              />
             </motion.div>
 
             <motion.div
@@ -169,8 +169,17 @@ export default function ProfileHero() {
                 </div>
               </div>
 
-              <figcaption className="border border-t-0 border-hairline bg-bg-surface px-3 py-2 font-mono text-xs text-ink-secondary">
-                {profile.caption}
+              <figcaption className="border border-t-0 border-hairline bg-bg-surface px-3 py-2 font-mono text-xs leading-relaxed text-ink-secondary">
+                {profile.caption.split(" · ").map((line, i) => (
+                  <span key={line} className={i > 0 ? "block sm:inline" : ""}>
+                    {i > 0 ? (
+                      <span aria-hidden="true" className="hidden sm:inline">
+                        {" · "}
+                      </span>
+                    ) : null}
+                    {line}
+                  </span>
+                ))}
               </figcaption>
             </motion.figure>
           </motion.div>
@@ -180,10 +189,10 @@ export default function ProfileHero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5, duration: 0.55, ease: EASE }}
-          className="flex items-center justify-center gap-2 border-t border-hairline py-3"
+          className="flex items-center justify-center gap-2 border-t border-hairline px-4 py-3 text-center"
         >
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-ink-secondary">
-            Keep scrolling to learn more about me and my projects
+          <span className="font-mono text-xs uppercase tracking-[0.12em] text-ink-secondary sm:tracking-[0.2em]">
+            Scroll for my projects
           </span>
           <motion.span
             aria-hidden="true"

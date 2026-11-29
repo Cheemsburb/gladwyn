@@ -41,8 +41,10 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <p className="mt-6 border-t border-hairline pt-4 font-mono text-xs text-ink-secondary">
-          © 2026 {profile.name} · {profile.location}
+        <p className="mt-6 border-t border-hairline pt-4 font-mono text-xs leading-relaxed text-ink-secondary">
+          <span className="block sm:inline">© 2026 {profile.name}</span>
+          <span className="hidden sm:inline"> · </span>
+          <span className="block sm:inline">{profile.location}</span>
         </p>
       </div>
     </footer>
