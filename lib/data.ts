@@ -10,14 +10,13 @@ import type {
 export const profile = {
   name: "GLADWYN S. SENCIL",
   displayName: "Gladwyn S. Sencil",
-  role: "Data & Machine Learning Engineer",
+  role: "Aspiring Data & Machine Learning Engineer",
   program: "BS Computer Science",
   location: "Laguna, PH",
   emailUser: "sencilgladwyn",
   emailDomain: "gmail.com",
   github: "https://github.com/Cheemsburb",
   linkedin: "https://www.linkedin.com/in/gladwyn-sencil-18b957278",
-  cv: "/cv.pdf",
   eyebrow: "HELLO THERE // BS COMPUTER SCIENCE (EXPECTED 2027)",
   intro:
     "Hi, I'm Gladwyn! I'm a Computer Science senior based in Laguna, PH. I like turning messy data into something useful. I build data pipelines with Databricks and Apache Spark, and I train machine learning models for things like medical images and credit risk. Sometimes I also make small apps just for fun.",
@@ -36,7 +35,6 @@ export const navLinks = [
   { label: "Education", href: "#credentials", external: false },
   { label: "GitHub", href: profile.github, external: true },
   { label: "LinkedIn", href: profile.linkedin, external: true },
-  { label: "CV", href: profile.cv, external: true },
 ];
 
 export const sectionLinks = [
@@ -583,7 +581,9 @@ export const credentials: CredentialGroup[] = [
       {
         title: "DataCamp Scholar",
         institution: "Data Engineering Pilipinas",
-        details: ["A DataCamp scholarship for the data engineering track."],
+        details: [
+          "A scholarship from Data Engineering Pilipinas that provides free premium DataCamp access.",
+        ],
         meta: "Scholarship",
       },
     ],

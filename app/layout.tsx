@@ -19,11 +19,11 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Gladwyn S. Sencil — Data & Machine Learning Engineer",
+  title: "Gladwyn S. Sencil — Aspiring Data & Machine Learning Engineer",
   description:
     "Portfolio of Gladwyn S. Sencil, a Computer Science senior in Laguna, PH. I build data pipelines and machine learning projects.",
   openGraph: {
-    title: "Gladwyn S. Sencil — Data & Machine Learning Engineer",
+    title: "Gladwyn S. Sencil — Aspiring Data & Machine Learning Engineer",
     description:
       "Portfolio of Gladwyn S. Sencil, a Computer Science senior in Laguna, PH. I build data pipelines and machine learning projects.",
     type: "website",
