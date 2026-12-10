@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { KeyboardEvent, PointerEvent as ReactPointerEvent } from "react";
+import type { KeyboardEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { ProjectImage } from "@/lib/types";
 
@@ -11,6 +11,7 @@ const PLATE_MS = 0.24;
 const QUICK_MS = 0.2;
 const DRAG_THRESHOLD = 56;
 const DRAG_VELOCITY = 420;
+const TAP_SLOP = 10;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -381,17 +382,24 @@ function PlateStage({
   onOpen: () => void;
 }) {
   const tall = image.height / image.width > 1.2;
-  const dragged = useRef(false);
+  const press = useRef<{ x: number; y: number; moved: boolean } | null>(null);
   const canSwipe = canDrag && !reduce;
 
   return (
     <div
       className="group/plate relative bg-bg-canvas"
-      onPointerDown={() => {
-        dragged.current = false;
+      onPointerDown={(event) => {
+        press.current = { x: event.clientX, y: event.clientY, moved: false };
       }}
-      onPointerMove={(event: ReactPointerEvent<HTMLDivElement>) => {
-        if (event.buttons > 0) dragged.current = true;
+      onPointerMove={(event) => {
+        const start = press.current;
+        if (!start || start.moved) return;
+        const dx = event.clientX - start.x;
+        const dy = event.clientY - start.y;
+        if (Math.hypot(dx, dy) > TAP_SLOP) start.moved = true;
+      }}
+      onPointerCancel={() => {
+        if (press.current) press.current.moved = true;
       }}
     >
       <div className="relative flex h-60 w-full items-center justify-center overflow-hidden sm:h-64">
@@ -412,9 +420,6 @@ function PlateStage({
           dragConstraints={{ left: 0, right: 0 }}
           dragElastic={0.18}
           dragMomentum={false}
-          onDragStart={() => {
-            dragged.current = true;
-          }}
           onDragEnd={onDragEnd}
           className={`absolute inset-0 flex items-center justify-center p-3 ${
             canSwipe ? "cursor-grab active:cursor-grabbing" : ""
@@ -449,11 +454,8 @@ function PlateStage({
 
           <button
             type="button"
-            onClick={() => {
-              if (dragged.current) {
-                dragged.current = false;
-                return;
-              }
+            onClick={(event) => {
+              if (event.detail !== 0 && press.current?.moved) return;
               onOpen();
             }}
             aria-label={`Open plate ${index + 1} of ${total} for ${title}`}
