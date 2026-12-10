@@ -44,3 +44,6 @@ yarn-error.log*
 # Local editor / agent tooling (not needed to build the site)
 .commandcode/
 AGENTS.md
+
+# Raw flood-control source data (the built JSON in lib/ is what ships)
+data/flood-control-source/

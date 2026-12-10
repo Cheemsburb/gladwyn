@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import CompactMonograph from "./CompactMonograph";
+import FloodDashboard from "./FloodDashboard";
 import HairlineReveal from "./HairlineReveal";
 import MethodSchematic from "./MethodSchematic";
 import MonographFigure from "./MonographFigure";
@@ -29,16 +30,23 @@ export default function Monographs() {
           />
           <div className="mt-8 space-y-7">
             {monographs.map((monograph, i) => (
-              <Reveal key={monograph.figure} y={32} delay={i * 0.04}>
-                {monograph.depth === "compact" ? (
-                  <CompactMonograph monograph={monograph} />
-                ) : (
-                  <MonographFigure
-                    monograph={monograph}
-                    figure={renderFigure(monograph)}
-                  />
-                )}
-              </Reveal>
+              <Fragment key={monograph.figure}>
+                <Reveal y={32} delay={i * 0.04}>
+                  {monograph.depth === "compact" ? (
+                    <CompactMonograph monograph={monograph} />
+                  ) : (
+                    <MonographFigure
+                      monograph={monograph}
+                      figure={renderFigure(monograph)}
+                    />
+                  )}
+                </Reveal>
+                {i === 1 ? (
+                  <Reveal y={32} delay={0.08}>
+                    <FloodDashboard />
+                  </Reveal>
+                ) : null}
+              </Fragment>
             ))}
           </div>
 
@@ -90,7 +98,7 @@ function renderFigure(monograph: Monograph): ReactNode {
       return <PipelineDiagram />;
     case "Project 02":
       return <MethodSchematic />;
-    case "Project 03":
+    case "Project 04":
       return monograph.stat ? <PercentileStat stat={monograph.stat} /> : null;
     default:
       return null;

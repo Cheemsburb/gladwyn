@@ -10,7 +10,7 @@ import type {
 export const profile = {
   name: "GLADWYN S. SENCIL",
   displayName: "Gladwyn S. Sencil",
-  role: "Aspiring Data & Machine Learning Engineer",
+  role: "Aspiring Data Engineer and Analyst",
   program: "BS Computer Science",
   location: "Laguna, PH",
   emailUser: "sencilgladwyn",
@@ -185,7 +185,7 @@ export const monographs: Monograph[] = [
     stack: ["PyTorch", "DenseNet121", "CatBoost", "XGBoost", "Scikit-learn"],
   },
   {
-    figure: "Project 03",
+    figure: "Project 04",
     title: "GCI World 2026: Credit Risk Model",
     period: "2026",
     domain: "Tabular Modeling · Gradient Boosting",
@@ -213,7 +213,7 @@ export const monographs: Monograph[] = [
     },
   },
   {
-    figure: "Project 04",
+    figure: "Project 05",
     title: "ASL Translator",
     period: "2026",
     domain: "OpenCV · CVZone · Keras",
@@ -600,12 +600,30 @@ export const credentials: CredentialGroup[] = [
         meta: "National",
       },
       {
+        title: "DICT SPARK Scholar",
+        details: [
+          "Selected as a scholar under DICT SPARK, the program behind the Data Analytics and Visualization training.",
+        ],
+        meta: "DICT",
+      },
+      {
         title: "DataCamp Scholar",
         institution: "Data Engineering Pilipinas",
-        details: [
-          "A scholarship from Data Engineering Pilipinas that provides free premium DataCamp access.",
-        ],
+        details: ["A DataCamp scholarship for the data engineering track."],
         meta: "Scholarship",
+      },
+    ],
+  },
+  {
+    heading: "Trainings",
+    entries: [
+      {
+        title: "DICT Data Analytics and Visualization",
+        institution: "DICT SPARK",
+        details: [
+          "A program covering analytics foundations, Excel, business analysis, Python, SQL, Tableau, and a capstone presentation.",
+        ],
+        meta: "90 hours · Nov – Dec 2026",
       },
     ],
   },
