@@ -15,7 +15,7 @@ export default function Credentials() {
         <SectionHeading
           kicker="03 // Education"
           title="Education & Certificates"
-          description="Where I studied, the scholarships I earned, and the certificates I've collected in data engineering and machine learning."
+          description="Where I studied, the scholarships I earned, the training programs I joined, and the certificates I've collected in data engineering and machine learning."
         />
 
         <div className="mt-8 space-y-8">

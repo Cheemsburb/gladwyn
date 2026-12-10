@@ -44,7 +44,10 @@ export default function CountUp({
   return (
     <span ref={ref}>
       {prefix}
-      {shown.toFixed(decimals)}
+      {shown.toLocaleString("en-US", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      })}
       {suffix}
     </span>
   );

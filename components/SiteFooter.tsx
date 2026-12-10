@@ -32,12 +32,6 @@ export default function SiteFooter() {
             >
               LinkedIn
             </a>
-            <a
-              href={profile.cv}
-              className="inline-block py-1 text-accent-primary transition-colors hover:text-accent-ink active:text-ink-primary"
-            >
-              CV
-            </a>
           </div>
         </div>
 
