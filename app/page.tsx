@@ -5,6 +5,7 @@ import Monographs from "@/components/Monographs";
 import ProfileHero from "@/components/ProfileHero";
 import ScrollProgress from "@/components/ScrollProgress";
 import SiteFooter from "@/components/SiteFooter";
+import TechnicalExperience from "@/components/TechnicalExperience";
 
 export default function Page() {
   return (
@@ -21,6 +22,7 @@ export default function Page() {
         <ProfileHero />
         <AbstractHero />
         <Monographs />
+        <TechnicalExperience />
         <Credentials />
       </main>
       <SiteFooter />

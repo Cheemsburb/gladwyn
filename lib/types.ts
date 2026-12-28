@@ -70,6 +70,23 @@ export interface PipelineStage {
   detail: string;
 }
 
+export interface Experience {
+  role: string;
+  organization: string;
+  program: string;
+  period: string;
+  duration: string;
+  description: string;
+  stack: string[];
+  months: string[];
+  image: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
+}
+
 export interface ContourMeta {
   label: string;
   detail: string;

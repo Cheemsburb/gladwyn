@@ -10,10 +10,10 @@ export default function Credentials() {
       id="credentials"
       className="relative mx-auto w-full max-w-[120rem] px-5 sm:px-8 lg:px-10 xl:px-12"
     >
-      <MarginRail index="§ 03" label="Education" />
+      <MarginRail index="§ 04" label="Education" />
       <div className="border-x border-hairline px-6 py-14 sm:px-10">
         <SectionHeading
-          kicker="03 // Education"
+          kicker="04 // Education"
           title="Education & Certificates"
           description="Where I studied, the scholarships I earned, the training programs I joined, and the certificates I've collected in data engineering and machine learning."
         />
