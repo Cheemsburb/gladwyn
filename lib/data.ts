@@ -225,7 +225,7 @@ export const experience: Experience = {
   duration: "4 months",
   description: [
     "FlyRank AI is an AI search growth platform that helps brands get found on Google and in AI answers. I joined its internship program on the Backend AI Engineering track.",
-    "The program is remote and self-paced, built around real projects. I developed backend APIs, Retrieval-Augmented Generation (RAG) workflows, and automated data pipelines using Python, FastAPI, Next.js, and PostgreSQL.",
+    "The program is built around real projects. I developed backend APIs, Retrieval-Augmented Generation (RAG) workflows, and automated data pipelines using Python, FastAPI, Next.js, and PostgreSQL.",
   ],
   stack: ["Python", "FastAPI", "Next.js", "PostgreSQL"],
   months: ["Aug", "Sep", "Oct", "Nov", "Dec"],
