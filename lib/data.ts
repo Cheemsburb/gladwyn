@@ -27,8 +27,8 @@ export const profile = {
 export const profileHighlights: string[] = [
   "DOST-SEI Undergrad Merit Scholarship Passer",
   "GWA 1.471",
-  "97% AUC-ROC Thesis",
-  "92.4th Percentile GCI 2026",
+  "Dean's & VPAA's Lister",
+  "Valedictorian (STEM Rank 1 of 800)",
 ];
 
 export const navLinks = [
@@ -223,8 +223,10 @@ export const experience: Experience = {
   program: "FlyRank AI Internship Program",
   period: "Aug – Dec 2026",
   duration: "4 months",
-  description:
-    "Developed backend APIs, Retrieval-Augmented Generation (RAG) workflows, and automated data pipelines using Python, FastAPI, Next.js, and PostgreSQL over a 4-month internship.",
+  description: [
+    "FlyRank AI is an AI search growth platform that helps brands get found on Google and in AI answers. I joined its internship program on the Backend AI Engineering track.",
+    "The program is remote and self-paced, built around real projects. I developed backend APIs, Retrieval-Augmented Generation (RAG) workflows, and automated data pipelines using Python, FastAPI, Next.js, and PostgreSQL.",
+  ],
   stack: ["Python", "FastAPI", "Next.js", "PostgreSQL"],
   months: ["Aug", "Sep", "Oct", "Nov", "Dec"],
   image: {
@@ -512,14 +514,6 @@ export const projectYears: ProjectYear[] = [
             height: 943,
           },
         ],
-      },
-      {
-        title: "ASL Translator",
-        tags: ["Python", "OpenCV", "Keras"],
-        summary:
-          "A Python ASL translator built with OpenCV, CVZone hand tracking, and a Keras image-classification model. It reads hand signs from a live webcam. It also comes with a tool for collecting data, so you can train it on your own dataset.",
-        stack: ["Python", "OpenCV", "CVZone", "Keras"],
-        href: "https://github.com/Cheemsburb/ASL-Translator-Project",
       },
       {
         title: "KLIRANS",

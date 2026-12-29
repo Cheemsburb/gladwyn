@@ -76,7 +76,7 @@ export interface Experience {
   program: string;
   period: string;
   duration: string;
-  description: string;
+  description: string[];
   stack: string[];
   months: string[];
   image: {
