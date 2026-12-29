@@ -2,6 +2,7 @@ import type {
   CertificateIssuer,
   ContourMeta,
   CredentialGroup,
+  Experience,
   Monograph,
   PipelineStage,
   ProjectYear,
@@ -26,12 +27,13 @@ export const profile = {
 export const profileHighlights: string[] = [
   "DOST-SEI Undergrad Merit Scholarship Passer",
   "GWA 1.471",
-  "97% AUC-ROC Thesis",
-  "92.4th Percentile GCI 2026",
+  "Dean's & VPAA's Lister",
+  "Valedictorian (STEM Rank 1 of 800)",
 ];
 
 export const navLinks = [
   { label: "Projects", href: "#monographs", external: false },
+  { label: "Experience", href: "#experience", external: false },
   { label: "Education", href: "#credentials", external: false },
   { label: "GitHub", href: profile.github, external: true },
   { label: "LinkedIn", href: profile.linkedin, external: true },
@@ -40,6 +42,7 @@ export const navLinks = [
 export const sectionLinks = [
   { label: "About", href: "#abstract" },
   { label: "Projects", href: "#monographs" },
+  { label: "Experience", href: "#experience" },
   { label: "Education", href: "#credentials" },
 ];
 
@@ -212,28 +215,27 @@ export const monographs: Monograph[] = [
       detail: "out of 52,846+ participants worldwide",
     },
   },
-  {
-    figure: "Project 05",
-    title: "ASL Translator",
-    period: "2026",
-    domain: "OpenCV · CVZone · Keras",
-    role: "Side Project",
-    depth: "compact",
-    summary:
-      "A Python ASL translator built with OpenCV, CVZone hand tracking, and a Keras image-classification model. It reads hand signs from a live webcam. It also comes with a tool for collecting data, so you can train it on your own dataset.",
-    points: [
-      "Real-time hand tracking and gesture classification",
-      "Custom dataset capture and labeling utility",
-    ],
-    stack: ["Python", "OpenCV", "CVZone", "Keras"],
-    links: [
-      {
-        label: "ASL Translator on GitHub",
-        href: "https://github.com/Cheemsburb/ASL-Translator-Project",
-      },
-    ],
-  },
 ];
+
+export const experience: Experience = {
+  role: "Back-End AI Engineering Intern",
+  organization: "FlyRank AI",
+  program: "FlyRank AI Internship Program",
+  period: "Aug – Dec 2026",
+  duration: "4 months",
+  description: [
+    "FlyRank AI is an AI search growth platform that helps brands get found on Google and in AI answers. I joined its internship program on the Backend AI Engineering track.",
+    "The program is remote and self-paced, built around real projects. I developed backend APIs, Retrieval-Augmented Generation (RAG) workflows, and automated data pipelines using Python, FastAPI, Next.js, and PostgreSQL.",
+  ],
+  stack: ["Python", "FastAPI", "Next.js", "PostgreSQL"],
+  months: ["Aug", "Sep", "Oct", "Nov", "Dec"],
+  image: {
+    src: "/Internship/Flyrank.jpg",
+    alt: "FlyRank announcement graphic reading: I'm joining FlyRank as a Back-End AI Engineering Intern.",
+    width: 1024,
+    height: 1024,
+  },
+};
 
 export const projectYears: ProjectYear[] = [
   {
